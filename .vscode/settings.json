@@ -1,5 +1,9 @@
 {
+    //aq é onde fica os códigos do java do campeonato
     "java.project.sourcePaths": ["src"],
+    //aq é onde fica as pastas com os arquivos compilados
     "java.project.outputPath": "bin",
+
+    //indica onde está o driver utilizado para a conexão com o mysql BEM IMPORTANTE!
     "java.project.referencedLibraries": ["lib/**/*.jar"]
 }
