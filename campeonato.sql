@@ -1,8 +1,8 @@
--- Banco e tabela únicos para os três tipos de robô.
+--Criação do banco de dados
 CREATE DATABASE IF NOT EXISTS campeonato_robos
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campeonato_robos;
-
+-- criacao da tabeal robo
 CREATE TABLE IF NOT EXISTS robo (
     codigo INT NOT NULL PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS robo (
     empates INT NOT NULL DEFAULT 0,
     pontos INT NOT NULL DEFAULT 0,
     tipo VARCHAR(12) COLLATE utf8mb4_bin NOT NULL,
-    -- Restrições que reforçam as validações do Java.
+    --  algumas restrições pra reforçar as validações do Java.
     CHECK (codigo > 0),
     CHECK (CHAR_LENGTH(TRIM(nome)) > 0),
     CHECK (ataque BETWEEN 10 AND 30),
@@ -22,5 +22,5 @@ CREATE TABLE IF NOT EXISTS robo (
     CHECK (energia BETWEEN 0 AND 100),
     CHECK (vitorias >= 0 AND derrotas >= 0 AND empates >= 0 AND pontos >= 0),
     CHECK (tipo IN ('ofensivo', 'defensivo', 'equilibrado'))
-    -- InnoDB permite confirmar ou desfazer os dois UPDATEs juntos.
+  
 ) ENGINE=InnoDB;
