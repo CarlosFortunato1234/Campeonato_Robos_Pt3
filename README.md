@@ -1,130 +1,136 @@
 # Campeonato de Robôs — Atividade 3 (JDBC)
 
-Projeto adaptado da versão anterior. Menu principal de 0 a 7 e submenu de cadastro/consulta/listagem mantidos. As três subclasses foram mantidas sem alterações.
 
-## 1. Configurar o banco
+INSTRUÇÕES PARA RODAR: 
 
-1. Tenha MySQL 8.0.16+ instalado e em execução (ou MariaDB com CHECK ativo). O exemplo do professor usa MySQL Connector/J; o mesmo JAR foi incluído.
-2. Abra o Workbench, conecte-se ao servidor e abra o arquivo `campeonato.sql`.
-3. Execute o script inteiro. Ele cria o banco `campeonato_robos` e a tabela `robo`, sem apagar dados existentes. Use um banco novo para a demonstração.
-4. Na raiz deste projeto, copie `connection.properties.example` e renomeie a cópia para `connection.properties`.
-5. Preencha o usuário, a senha e a porta do seu banco, por exemplo:
+PROGRAMA ESTA NO src/Exercicio_Avaliativo 
 
-```properties
-url=jdbc:mysql://localhost:3306/campeonato_robos
-usuario=root
-senha=SUA_SENHA_AQUI
-```
+Requisitos: 
 
-Não envie o arquivo real com a sua senha. O `.gitignore` já ignora `connection.properties`.
+Java JDK instalado; 
+Servidor mysql ou mariadb
+Mysql Workbench 
 
-## 2. Executar no VS Code
+Peguei o mesmo driver JDBC que o professor disponibilizou no projeto, está disponível na pasta lib. 
 
-1. Instale o JDK e a extensão Extension Pack for Java.
-2. Abra a pasta inteira `Campeonato_Robos_pt3` pelo VS Code (não somente o arquivo Main.java).
-3. O JAR `mysql-connector-j-26.10.0.jar` já está em `lib`, copiado do BancoDeDados.zip da aula.
-4. A configuração do VS Code já aponta para essa pasta.
-5. Abra `src/Exercicio_avalitivo/Main.java` e clique em Run, ou use Run and Debug e selecione **Campeonato normal**.
+Entre no workbench e execute o script que está em campeonato.sql, que está na pasta principal do meu projeto (esse script vai cirar o banco campeonato_robos e a tabela com as restrições) 
 
-Se seu servidor for MariaDB e o driver MySQL da aula não funcionar nele, substitua o JAR pelo MariaDB Connector/J e altere a URL para `jdbc:mariadb://localhost:3306/campeonato_robos`. A compatibilidade do driver com seu servidor não foi testada.
+Para configurar a conexão, tem um arquivo chamado conection.properties: 
 
-Alternativa pelo terminal do Windows, na raiz do projeto:
+<img width="788" height="646" alt="image" src="https://github.com/user-attachments/assets/f10cf53a-b5b1-4a6b-8080-6899d2c45103" />
 
-```powershell
-javac -encoding UTF-8 -d bin src/Exercicio_avalitivo/*.java
-java -cp "bin;lib/*" Exercicio_avalitivo.Main
-```
+url: endereço, nome, porta do bd.
+usuario: usuario do seu banco
+senha: senha utilizada na conexão do bd.
 
-No Linux/macOS, use `:` no lugar de `;` no classpath.
+Se não tiver senha, como meu caso, deixar em branco.
 
-## 3. O que foi alterado
 
-- `Conexao.java`: segue o nome e os métodos do exemplo da aula; lê as credenciais e abre a conexão via JDBC. Cada operação recebe sua própria conexão.
-- `RoboDAO.java`: inclusão (INSERT), consulta/listagem (SELECT), atualização (UPDATE) e exclusão (DELETE). Usa PreparedStatement e try/finally e close() para fechar conexão, comando e ResultSet. A atualização do combate recebe uma mesma conexão para os dois UPDATEs.
-- `Robo.java`: os atributos continuam privados. Adicionei `restaurarEstado` para recuperar os dados do banco, sem transformar os atributos em public. A recuperação de energia agora devolve true ou false, para que a Main só grave quando for válida. A mensagem de sucesso fica depois do UPDATE. O cálculo de dano não mudou.
-- `Main.java`: carrega uma nova ArrayList<Robo> do banco para cada operação e chama o DAO. Reutiliza o método de combate que já existia, agora também no combate individual. O resultado é confirmado só depois do commit. Se ocorrer Exception, a operação é interrompida e a lista local é descartada. Na próxima operação os dados são lidos novamente.
-- `RoboOfensivo`, `RoboDefensivo`, `RoboEquilibrado`: sem alterações em relação ao ZIP original.
 
-O banco guarda os empates e o total de combates é reconstruído pela soma de vitórias, derrotas e empates. Não criei uma coluna duplicada para `combates`. A coluna `tipo` é utilizada no DAO para criar a subclasse correta. O cálculo do dano ainda chama `ataqueNoGolpe()` e `ajustarDanoRecebido()` por polimorfismo.
+Execução: 
 
-O nome precisa ter de 1 a 120 caracteres. O código deve ser positivo e único. As restrições de ataque, defesa, energia, resultados e tipo estão no SQL. A energia inicial é 100 e os indicadores começam zerados, conforme o construtor. Não havia robôs de demonstração cadastrados automaticamente no projeto original, então nenhum foi adicionado.
+Abra a pasta completa no vs code, acesse src/exercicio_avaliativo
+Abrir o arquivo main.java
+Clique em run, o arquivo settings.json, localizado na pasta .vscode, configura os diretórios do projeto e indica a localização do driver JDBC.
 
-## 4. Roteiro de demonstração
+Depois, é só abrir o seu banco de dados e executar o comando para usar o schema criado e select * from na tabela robo.
 
-Os resultados abaixo são **esperados** em um banco vazio; são instruções de teste, não registros de execução real do MariaDB.
 
-### Teste 1 — Cadastro dos três tipos
+SEGUE MEUS TESTES DA APLICAÇÃO: 
 
-No menu, escolha `1`, depois `1` para cadastrar cada robô. Todos terão ataque 20 e defesa 10.
 
-| Código | Nome | Ataque | Defesa | Tipo |
-|---|---|---|---|---|
-| 1 | Carlos | 20 | 10 | 1 (Ofensivo) |
-| 2 | Joao | 20 | 10 | 2 (Defensivo) |
-| 3 | Pedro | 20 | 10 | 3 (Equilibrado) |
+CADASTRO DOS PARTICIPANTES DOS TRÊS TIPOS: 
 
-Use 1 > 3 para listar. Os três devem começar com energia 100, pontos e resultados zerados. No Workbench, confira:
+<img width="710" height="513" alt="image" src="https://github.com/user-attachments/assets/e3287ce3-97a2-4a39-9bae-5b572e9163bd" />
 
-```sql
-USE campeonato_robos;
-SELECT * FROM robo ORDER BY codigo;
-```
 
-### Teste 2 — Código duplicado
+(Não printei a parte do menu novamente, para não ficar redudante) 
 
-Escolha 1 > 1 e informe o código 1 novamente. O programa deve recusar e pedir outro código positivo. Informe 4 e cadastre um robô temporário (nome Teste, ataque 20, defesa 10, tipo 3). Esse quarto robô será excluído depois. A chave primária do banco também impede duplicatas.
+<img width="732" height="780" alt="image" src="https://github.com/user-attachments/assets/8d4e80b8-9bda-4843-ae05-b14d9a05e235" />
 
-### Teste 3 — Combate
 
-Escolha 2 e informe os códigos 1 e 2. O resultado esperado é Carlos vencer com energia 40, 3 pontos e 1 vitória; Joao com energia 30, 0 pontos e 1 derrota. O primeiro golpe de Carlos causa 20 + 5 - 10 - 3 = 12 de dano.
+Integração com o banco de dados funcionando: 
+<img width="877" height="451" alt="image" src="https://github.com/user-attachments/assets/04f34150-450b-4984-b989-299f3721558e" />
 
-### Teste 4 — Recuperação
 
-Escolha 3, código 1, quantidade 20. Carlos fica com 60 de energia e 1 ponto. Tente recuperar 15: a operação deve ser recusada sem alterar o banco.
+Para mostrar a persistência dos dados, encerrei o programa, retornei e tentei cadastrar o código 1 novamente, ele validou e não permitiu: 
 
-### Teste 5 — Exclusão
+<img width="813" height="701" alt="image" src="https://github.com/user-attachments/assets/a06866f8-6186-4ed7-86f6-57fd6134bb3c" />
 
-Escolha 7, código 1: a exclusão deve ser recusada porque Carlos já lutou.
-Escolha 7, código 4: o robô temporário deve ser excluído porque nunca lutou.
 
-### Teste 6 — Persistência
 
-Escolha 0 para sair. Execute novamente o programa normalmente. Escolha 1 > 3. Resultado esperado:
+Realizei um combate: 
 
-| Código | Energia | Pontos | Vitórias | Derrotas | Empates |
-|---|---:|---:|---:|---:|---:|
-| 1 | 60 | 1 | 1 | 0 | 0 |
-| 2 | 30 | 0 | 0 | 1 | 0 |
-| 3 | 100 | 0 | 0 | 0 | 0 |
+<img width="616" height="799" alt="image" src="https://github.com/user-attachments/assets/54de79e6-4bd6-4a81-a708-dd1b05ca060e" />
 
-A classificação (opção 5) deve mostrar Carlos, Pedro e Joao, nessa ordem. A estatística (opção 6) deve mostrar total 3, média de energia de aproximadamente 63,33, nenhum em recuperação e Carlos com 100% de aproveitamento.
 
-### Teste 7 — Rollback obrigatório
+Computou corretamente no banco de dados: 
+<img width="969" height="171" alt="image" src="https://github.com/user-attachments/assets/df92979f-fcc1-44b1-bb46-2c6be4cd4445" />
 
-1. No Workbench, execute `SELECT * FROM robo ORDER BY codigo;` e registre os valores antes do teste.
-2. Encerre o programa. No VS Code, abra Run and Debug (Ctrl+Shift+D), selecione **Teste rollback** e execute. Alternativamente, no terminal Windows:
 
-```powershell
-java -cp "bin;lib/*" Exercicio_avalitivo.Main --simular-falha
-```
+Recuperação de energia:
 
-3. Escolha a opção 2 e informe os códigos 1 e 2, que têm energia suficiente para lutar.
-4. O DAO vai executar o primeiro UPDATE e lançar uma Exception controlada antes do segundo UPDATE. A transação chama rollback. Deve aparecer `Combate cancelado. Rollback executado...`. O combate não é confirmado.
-5. Execute o SELECT novamente e compare com o passo 1. Os dois registros devem estar idênticos aos valores anteriores. Consulte também no menu 1 > 3: a lista é reconstruída do banco, descartando os objetos alterados durante a falha.
-6. A falha é simulada uma única vez. Para voltar ao comportamento normal, execute **Campeonato normal**.
+<img width="649" height="391" alt="image" src="https://github.com/user-attachments/assets/14c1c08f-d712-4ae0-b7d7-c1bf3ecd2290" />
 
-### Teste extra — Rodada geral
+Atualizou no banco de dados também: 
+<img width="738" height="135" alt="image" src="https://github.com/user-attachments/assets/c016df8e-7284-4c32-b5bb-015696f41e49" />
 
-Após o rollback, execute normalmente e escolha 4. Os três robôs estão disponíveis: Carlos x Pedro será o combate, e Joao receberá um ponto de folga após o commit desse combate. Consulte a lista para verificar. A folga não incrementa o total de combates.
 
-Para testar a interrupção no segundo combate, use um banco de demonstração separado ou uma tabela vazia, cadastre cinco robôs com energia 100 e sem pontos, códigos 1 a 5 (ataque 20, defesa 10). Execute **Teste falha segundo combate** e escolha 4. Os robôs 1 e 2 devem ter os resultados persistidos; os robôs 3 e 4 devem permanecer com seus valores originais; o robô 5 não deve receber o ponto de folga.
+Vou adicionar um Robo com o nome roberto e depois exclui-lo: 
+<img width="643" height="519" alt="image" src="https://github.com/user-attachments/assets/0b9211b8-055d-41e7-ada0-1e1870b86812" />
 
-## 5. Explicação para apresentar
+<img width="766" height="146" alt="image" src="https://github.com/user-attachments/assets/e70ded6d-d469-41db-99f4-0ba78df4a1d4" />
 
-Mantive os atributos privados e o cálculo de dano nas classes que já existiam. A Main continua controlando as operações e validações; os comandos SQL ficaram separados na classe RoboDAO. Ao consultar o banco, verifico a coluna tipo e instancio a subclasse correspondente, restaurando a energia, os pontos e os resultados anteriores. No combate, não verifico o tipo do robô para calcular o dano, pois o método atacar continua utilizando o polimorfismo.
 
-Para garantir a integridade, desativei o autoCommit durante o combate e fiz as duas atualizações na mesma conexão. Se as duas derem certo, utilizo commit. Se alguma falhar, utilizo rollback. Na rodada geral, cada combate possui sua própria transação, portanto os anteriores não são desfeitos se o próximo falhar. A folga só é gravada depois que todos os combates são confirmados. A lista de robôs é consultada novamente a cada operação, evitando que alterações que não foram gravadas continuem sendo usadas em memória.
+<img width="624" height="271" alt="image" src="https://github.com/user-attachments/assets/4512f5e4-b647-42c3-915e-c2cf69461ad6" />
+<img width="761" height="144" alt="image" src="https://github.com/user-attachments/assets/c7f07b6c-37d1-48ea-aacc-2ab988a46fe3" />
 
-## 6. Validação e limites
 
-O código revisado foi compilado com Java 21. A execução integral em um servidor MySQL/MariaDB ainda depende da configuração local. O roteiro precisa ser executado no seu ambiente para produzir as evidências reais da entrega. O programa foi adaptado para o uso individual pelo terminal, como no projeto original; não foi projetado para múltiplas instâncias alterando os mesmos participantes simultaneamente.
+Encerrei e abri novamente o programa, e persistiu os dados: 
+<img width="925" height="664" alt="image" src="https://github.com/user-attachments/assets/e97aa903-f07c-4dda-81b7-489ebe537a42" />
+<img width="656" height="148" alt="image" src="https://github.com/user-attachments/assets/d30a675e-1cbc-46fc-b371-4cd12ebd9723" />
+
+
+
+Para fazer o teste controlado, utilizei uma variável booleana que provoca uma falha após a atualização do primeiro robô, ao ocorrer essa exceção, o rollback desfaz a atualização realizada, impedindo que apenas um dos participantes tenham seus dados atualizados no banco, no caso a variavel é 
+private boolean simularFalha, para testar, coloco ela como true. 
+
+alterado p/ true: 
+<img width="1013" height="178" alt="image" src="https://github.com/user-attachments/assets/ed0175da-99d2-494b-bec8-598bb6a759bd" />
+
+Banco antes: 
+
+<img width="649" height="169" alt="image" src="https://github.com/user-attachments/assets/2ace2df2-4bf3-4656-a6a2-ba4160058e3d" />
+
+Erro e ativação do rollback: 
+
+<img width="1081" height="193" alt="image" src="https://github.com/user-attachments/assets/1725863b-c4b4-4665-a023-a89dead9fcc8" />
+
+
+Banco depois, rollback funcionou: 
+
+<img width="608" height="149" alt="image" src="https://github.com/user-attachments/assets/e5b7b262-7efb-460c-b373-7fe317a08480" />
+
+
+
+
+
+Encapsulamento: 
+
+
+Preservei o encapsulamento mantendo os atributos dos robôs privados e utilizando métodos para acessar e mudar seus valores.. a classe RoboDao utiliza esses métodos para obter dados que serão armazenados no banco. 
+
+
+Reconstrução dos objetos: 
+
+Durante a consulta ao banco de dados, a coluna "tipo" é utilizada para identificar qual subclasse deve ser instanciada. Após a criação do objeto, seus atributos são restaurados com os valores armazenados no banco de dados, mantendo o histórico de cada participante e funcionamento do polimorfismo. 
+
+
+Consistência dos dados: 
+Para garantir a consistência dos dados, o código realiza transações durante os combates, o commit confirma a atualização, enquanto o rollback desfaz a alteração caso tenha algum erro (como na variável que usei para provocar uma falha controlada), sendo assim, caso tenha alguma falha, o rollback é acionado, os objetos alterados são descartados e os dados são consultados novamente no banco. 
+
+
+Persistência:  
+
+A conexão com o banco de dados é realizada através do driver JDBC, utilizando a classe Conexão, as operações de inclusão, consulta, atualização e exclusão ficam concentradas na classe RoboDAO, mantendo os comandos SQL separados das regras do campeonato. 
+
