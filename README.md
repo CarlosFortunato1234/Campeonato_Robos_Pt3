@@ -13,7 +13,7 @@ Mysql Workbench
 
 Peguei o mesmo driver JDBC que o professor disponibilizou no projeto, está disponível na pasta lib. 
 
-Entre no workbench e execute o script que está em campeonato.sql, que está na pasta principal do meu projeto (esse script vai cirar o banco campeonato_robos e a tabela com as restrições) 
+Entre no workbench e execute o script que está em campeonato.sql, que está na pasta principal do meu projeto (esse script vai criar o banco campeonato_robos e a tabela com as restrições) 
 
 Para configurar a conexão, tem um arquivo chamado conection.properties: 
 
@@ -26,8 +26,9 @@ senha: senha utilizada na conexão do bd.
 Se não tiver senha, como meu caso, deixar em branco.
 
 
-Em uma estratégia preservar as credenciais, coloquei o arquivo conectio.properties no gitignore, ele não vai subir pro github, o que vai
+Em uma estratégia preservar as credenciais, coloquei o arquivo conection.properties no gitignore, ele não vai subir pro github, o que vai
 subir é o connection.properties.exemplo, esse você vai fazer uma copia e tirar o .exemplo e colocar as credenciais, assim: 
+<img width="312" height="87" alt="image" src="https://github.com/user-attachments/assets/554b280d-c897-487c-879b-21bf02e97dcb" />
 
 
 
