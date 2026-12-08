@@ -98,10 +98,7 @@ Encerrei e abri novamente o programa, e persistiu os dados:
 
 
 Para fazer o teste controlado, utilizei uma variável booleana que provoca uma falha após a atualização do primeiro robô, ao ocorrer essa exceção, o rollback desfaz a atualização realizada, impedindo que apenas um dos participantes tenham seus dados atualizados no banco, no caso a variavel é 
-private boolean simularFalha, para testar, coloco ela como true. 
-
-alterado p/ true: 
-<img width="1013" height="178" alt="image" src="https://github.com/user-attachments/assets/ed0175da-99d2-494b-bec8-598bb6a759bd" />
+private boolean falhaaipramimverumnegocio, para testar, coloco ela como true. 
 
 Banco antes: 
 
