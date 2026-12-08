@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class RoboDAO {
 
  // Variável utilizada para testar o rollback.
-    private boolean simularFalha = false;
+    private boolean falhaaipramimverumnegocio = false;
 
     // INSERT: os pontos de interrogação recebem os valores pelos setters do PreparedStatement.
     public void incluir(Robo robo) throws Exception {
@@ -129,7 +129,7 @@ public void atualizarCombate(Robo robo1, Robo robo2) throws Exception {
             atualizar(conexao, robo1);
 
             // Simula uma falha para demonstrar o rollback.
-            if (simularFalha == true) {
+            if (falhaaipramimverumnegocio == true) {
                 throw new Exception("Falha controlada durante o combate!");
             }
 
