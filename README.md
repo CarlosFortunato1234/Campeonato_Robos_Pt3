@@ -26,6 +26,10 @@ senha: senha utilizada na conexão do bd.
 Se não tiver senha, como meu caso, deixar em branco.
 
 
+Em uma estratégia preservar as credenciais, coloquei o arquivo conectio.properties no gitignore, ele não vai subir pro github, o que vai
+subir é o connection.properties.exemplo, esse você vai fazer uma copia e tirar o .exemplo e colocar as credenciais, assim: 
+
+
 
 Execução: 
 
